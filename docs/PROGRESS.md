@@ -22,6 +22,17 @@ Last updated: 28 December 2026
 - [x] Shared TypeScript types
 - [x] Project context documentation
 - [x] Development progress documentation
+- [x] Approved campus reporting areas documented
+- [x] Campus area names and IDs finalized
+
+Important documentation files:
+
+- `AGENTS.md`
+- `docs/architecture.md`
+- `docs/api-contracts.md`
+- `docs/PROJECT_CONTEXT.md`
+- `docs/PROGRESS.md`
+- `docs/CAMPUS_AREAS.md`
 
 ## 3. Dependencies
 
@@ -47,7 +58,7 @@ Last updated: 28 December 2026
 - [x] PostgreSQL schema executed successfully
 - [x] Five database tables confirmed in Supabase
 
-Tables:
+Existing tables:
 
 - [x] campus_areas
 - [x] reports
@@ -55,9 +66,15 @@ Tables:
 - [x] upvotes
 - [x] admin_users
 
-Pending:
+Campus area progress:
 
-- [ ] Insert finalized campus areas
+- [x] Approved 46 NSUT campus reporting options
+- [x] Campus area names and IDs documented
+- [ ] Verify campus map locations and coordinates
+- [ ] Insert approved campus areas into Supabase
+
+Other pending tasks:
+
 - [ ] Verify database access through application code
 - [ ] Review database security policies
 - [ ] Implement aggregation logic
@@ -123,8 +140,7 @@ Pending:
 ## 9. Team Collaboration
 
 - [x] Private GitHub repository established
-- [x] Main branch established
-- [ ] Teammate repository access confirmed
+- [x] Teammate GitHub invitations accepted
 - [ ] Frontend branch created
 - [ ] Backend branch created
 - [ ] Frontend development started
@@ -134,23 +150,38 @@ Pending:
 
 ## 10. Current Status
 
-**Completed:** Initial project setup, documentation,
-Supabase project setup and database schema creation.
+**Completed:**
 
-**Current phase:** Preparing the repository and shared
-documentation for parallel team development.
+- Initial project setup
+- GitHub repository setup
+- Project architecture documentation
+- API contracts and shared TypeScript types
+- AI coding instructions
+- Project context documentation
+- Supabase project setup
+- PostgreSQL schema creation
+- Supabase browser and server clients
+- Approved 46 campus reporting options
+- Campus area IDs documented
+- Teammate GitHub access confirmed
+
+**Current phase:**
+
+Preparing the repository and shared documentation
+for parallel team development.
 
 **Next priorities:**
 
-1. Commit and push the three project documentation files.
-2. Confirm teammate GitHub access.
-3. Finalize campus reporting areas.
-4. Freeze shared API contracts and types.
+1. Verify campus area locations and coordinates.
+2. Insert finalized campus area records into Supabase.
+3. Confirm shared data structures and API contracts.
+4. Create frontend and backend development branches.
 5. Begin parallel frontend and backend development.
+6. Review and integrate teammate pull requests.
 
 ---
 
-## Progress Update Rules
+## 11. Progress Update Rules
 
 Update this document whenever meaningful work is completed.
 
@@ -160,3 +191,4 @@ Update this document whenever meaningful work is completed.
   route or placeholder file exists.
 - Record important blockers and unfinished work.
 - Keep this file consistent with the actual repository.
+- Update the last-updated date whenever progress changes.

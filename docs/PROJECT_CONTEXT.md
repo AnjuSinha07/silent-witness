@@ -166,33 +166,38 @@ through the reporting form.
 The backend may maintain its own timestamps for processing
 and retention purposes.
 
+
 ## 8. Campus Reporting Areas
 
-The application uses predefined campus areas rather than
-precise GPS coordinates.
+The project lead has approved 46 campus reporting options
+for the Silent Witness MVP.
 
-Each hostel is intended to be a separate reporting area.
+The complete approved list of display names and database IDs
+is maintained in:
 
-Alaknanda hostel is explicitly included as its own area.
+`docs/CAMPUS_AREAS.md`
 
-Other proposed area groups include:
+The list covers:
 
-- Hostels
-- Main gate
-- Academic zone
-- Library zone
-- Administrative zone
-- SAC zone
-- Sports zone
-- Canteen zone
+1. Hostel Areas — 8
+2. Academic Buildings — 9
+3. Student & Common Areas — 7
+4. Open & Recreation Areas — 6
+5. Administration & Facilities — 5
+6. Entry & Parking — 3
+7. Campus Paths — 7
+8. Other — 1
 
-These are proposed area groups, not a finalized database seed list.
+Important decisions:
 
-The project lead must approve the final campus area names,
-IDs and map locations before they are inserted into the database.
-
-Do not invent campus coordinates or assume that a proposed
-area list is finalized.
+- Each hostel is a separate reporting area.
+- Alaknanda Hostel is explicitly included.
+- Campus paths are separate reporting options.
+- `Other / Can't Identify` is a fallback option, not a
+  physical map location.
+- Category headings organize the reporting form.
+- Area IDs must remain consistent across frontend,
+  backend and database.
 
 ## 9. Privacy and Aggregation Model
 
