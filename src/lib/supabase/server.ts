@@ -1,6 +1,9 @@
-import { createServerClient } from "@supabase/ssr";
+
+import { createServerClient as createSupabaseServerClient } from "@supabase/ssr";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
+// Cookie-based client for user sessions and authentication.
 export async function createClient() {
   const cookieStore = await cookies();
 
@@ -11,25 +14,33 @@ export async function createClient() {
     throw new Error("Supabase environment variables are missing.");
   }
 
-  return createServerClient(
-    supabaseUrl,
-    supabaseAnonKey,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) => {
-              cookieStore.set(name, value, options);
-            });
-          } catch {
-            // Cookie updates may be unavailable in Server Components.
-            // Middleware or a Route Handler can refresh the session.
-          }
-        },
+  return createSupabaseServerClient(supabaseUrl, supabaseAnonKey, {
+    cookies: {
+      getAll() {
+        return cookieStore.getAll();
       },
-    }
-  );
+      setAll(cookiesToSet) {
+        try {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            cookieStore.set(name, value, options);
+          });
+        } catch {
+          // Cookie updates may be unavailable in Server Components.
+        }
+      },
+    },
+  });
+}
+
+// Privileged server-side client for backend API operations.
+// Never expose this client or its secret key to the browser.
+export function createServerClient() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !serviceRoleKey) {
+    throw new Error("Supabase server environment variables are missing.");
+  }
+
+  return createSupabaseClient(supabaseUrl, serviceRoleKey);
 }
