@@ -76,13 +76,26 @@ export async function POST(request: Request) {
 
     const periodStartValue = periodStart.toISOString().slice(0, 10);
 
+    const nextPeriodStart = new Date(
+      Date.UTC(
+        periodStart.getUTCFullYear(),
+        periodStart.getUTCMonth() + 1,
+        1
+      )
+    );
+
+    const nextPeriodStartValue = nextPeriodStart
+      .toISOString()
+      .slice(0, 10);
+
     const { count, error: countError } = await supabase
       .from("reports")
       .select("*", { count: "exact", head: true })
       .eq("area_id", result.data.areaId)
       .eq("category", result.data.category)
       .eq("time_bucket", result.data.timeBucket)
-      .gte("created_at", `${periodStartValue}T00:00:00.000Z`);
+      .gte("created_at", `${periodStartValue}T00:00:00.000Z`)
+      .lt("created_at", `${nextPeriodStartValue}T00:00:00.000Z`);
 
     if (countError) {
       return Response.json(
