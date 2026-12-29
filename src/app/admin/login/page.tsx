@@ -39,12 +39,11 @@ export default function AdminLoginPage() {
           email,
           password,
         });
-
-      if (loginError) {
-        setError("Invalid credentials. Please verify your details.");
-        return;
-      }
-
+if (loginError) {
+  console.error("Supabase login error:", loginError.message);
+  setError(loginError.message);
+  return;
+}
       router.replace("/admin");
       router.refresh();
     } catch {
