@@ -76,15 +76,19 @@ export default function AdminLoginPage() {
           <div className="sw-login-crest mx-auto mb-6">
             <div className="sw-crest-ring">
               <div className="sw-crest-inner">
-                <Image
-                  src="/logo.png"
-                  alt="Silent Witness Logo"
-                  width={48}
-                  height={48}
-                  priority
-                  className="object-contain"
-                />
-              </div>
+  <img
+    src="/logo.png"
+    alt="Silent Witness Logo"
+    width="48"
+    height="48"
+    style={{
+      width: "48px",
+      height: "48px",
+      objectFit: "contain",
+      display: "block",
+    }}
+  />
+</div>
             </div>
           </div>
 
