@@ -40,8 +40,7 @@ export default function AdminLoginPage() {
           password,
         });
 if (loginError) {
-  console.error("Supabase login error:", loginError.message);
-  setError(loginError.message);
+  setError("Invalid email or password. Please try again.");
   return;
 }
       router.replace("/admin");
