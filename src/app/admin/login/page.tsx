@@ -3,6 +3,7 @@
 
 import { FormEvent, useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
+import Image from "next/image";
 import {
   ShieldCheck,
   LockKeyhole,
@@ -39,10 +40,12 @@ export default function AdminLoginPage() {
           email,
           password,
         });
-if (loginError) {
-  setError("Invalid email or password. Please try again.");
-  return;
-}
+
+      if (loginError) {
+        setError("Invalid email or password. Please try again.");
+        return;
+      }
+
       router.replace("/admin");
       router.refresh();
     } catch {
@@ -73,7 +76,14 @@ if (loginError) {
           <div className="sw-login-crest mx-auto mb-6">
             <div className="sw-crest-ring">
               <div className="sw-crest-inner">
-                <ShieldCheck size={35} strokeWidth={1.5} />
+                <Image
+                  src="/logo.png"
+                  alt="Silent Witness Logo"
+                  width={48}
+                  height={48}
+                  priority
+                  className="object-contain"
+                />
               </div>
             </div>
           </div>
@@ -426,6 +436,7 @@ if (loginError) {
           border-radius: 50%;
           background: linear-gradient(145deg,#526F70,#263B50);
           box-shadow: 0 0 20px rgba(160,180,155,.2);
+          overflow: hidden;
         }
 
         /* Administrative status */
