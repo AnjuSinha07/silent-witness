@@ -1,6 +1,10 @@
+
 import type { Metadata } from "next";
+import CampusFlow from "@/components/ui/CampusFlow";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import MoreEffects from "@/components/ui/MoreEffects";
+import LightingEffect from "@/components/ui/LightingEffect";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +28,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="relative isolate min-h-full flex flex-col">
+        <LightingEffect />
+        <div className="relative z-10 flex min-h-full flex-col">
+          {children}
+        </div>
+        <MoreEffects />
+        <CampusFlow />
+      </body>
     </html>
   );
 }
