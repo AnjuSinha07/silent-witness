@@ -1,8 +1,30 @@
+
 import { createServerClient } from "@/lib/supabase/server";
 import { reportSchema } from "@/lib/validation/report";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
+    const forwardedFor = request.headers.get("x-forwarded-for");
+    const clientIp = forwardedFor?.split(",")[0].trim() || "unknown";
+
+    const rateLimit = checkRateLimit(clientIp);
+
+    if (!rateLimit.allowed) {
+      return Response.json(
+        {
+          success: false,
+          message: "Too many requests. Please try again later.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateLimit.retryAfter),
+          },
+        }
+      );
+    }
+
     const body = await request.json();
 
     const result = reportSchema.safeParse(body);
