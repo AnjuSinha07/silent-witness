@@ -1,11 +1,56 @@
 import { createServerClient } from "@/lib/supabase/server";
 
+const validCategories = [
+  "poor_lighting",
+  "harassment",
+  "theft_snatching",
+  "unsafe_public_space",
+  "other",
+] as const;
+
+const validTimeBuckets = [
+  "morning",
+  "afternoon",
+  "evening",
+  "night",
+] as const;
+
 export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
 
     const category = url.searchParams.get("category");
     const timeBucket = url.searchParams.get("timeBucket");
+
+    if (
+      category &&
+      !validCategories.includes(
+        category as (typeof validCategories)[number]
+      )
+    ) {
+      return Response.json(
+        {
+          success: false,
+          message: "Invalid category",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (
+      timeBucket &&
+      !validTimeBuckets.includes(
+        timeBucket as (typeof validTimeBuckets)[number]
+      )
+    ) {
+      return Response.json(
+        {
+          success: false,
+          message: "Invalid time bucket",
+        },
+        { status: 400 }
+      );
+    }
 
     const supabase = createServerClient();
 
