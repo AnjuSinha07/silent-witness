@@ -311,3 +311,15 @@ We acknowledge the open-source technologies and services that made this project 
 *Turning individual safety concerns into collective awareness.*
 
 </p>
+
+
+## Screenshots
+
+### Homepage
+![Silent Witness Homepage](./homepage.png)
+
+### Interactive Campus Map
+![Silent Witness Campus Map](./CampusMap.png)
+
+### Admin Dashboard
+![Silent Witness Admin Dashboard](./AdminDashboard.png)
