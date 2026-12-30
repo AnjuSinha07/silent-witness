@@ -8,7 +8,7 @@
 
 ## 01 — Team Contributions
 
-### Main Developer 1 | UI/UX, Frontend & Integration
+### Main Developer 1(ANJU SINHA) | UI/UX, Frontend & Integration
 
 **Role:** Design Lead & Frontend Integration Lead
 
@@ -23,7 +23,7 @@
 
 **Area of ownership:** Product design system, homepage, campus map experience and frontend-backend integration.
 
-### Teammate 1 | Backend & Database Engineering
+### Teammate 1 (SAKSHI)| Backend & Database Engineering
 
 **Role:** Backend Developer
 
@@ -39,7 +39,7 @@
 
 **Area of ownership:** Backend architecture, database operations, API development, aggregation logic and security.
 
-### Teammate 2 | Report Submission Experience
+### Teammate 2(NAVYA GUPTA) | Report Submission Experience
 
 **Role:** Frontend Module Developer
 
