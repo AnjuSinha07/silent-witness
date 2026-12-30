@@ -177,7 +177,17 @@ export default function AdminDashboard() {
             </div>
           </Link>
 
-          <div className="sw-sidebar-rule mb-5" />
+          {/* BACK TO HOME BUTTON */}
+<Link
+  href="/"
+  onClick={() => setMenuOpen(false)}
+  className="mb-5 flex items-center justify-center gap-2 rounded-xl border border-[#A0B49B]/25 bg-[#A0B49B]/[0.08] px-4 py-3 text-xs font-medium tracking-wide text-[#D6DED5] transition-all duration-300 hover:border-[#A0B49B]/50 hover:bg-[#A0B49B]/15 hover:text-white hover:shadow-[0_0_20px_rgba(160,180,155,0.08)]"
+>
+  <ArrowUpRight size={15} className="rotate-[-135deg]" />
+  Back to Home
+</Link>
+
+<div className="sw-sidebar-rule mb-5" />
 
           <p className="text-[10px] tracking-[0.2em] text-[#718697]">
             CONTROL CENTRE
