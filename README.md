@@ -1,229 +1,211 @@
-# SILENT WITNESS
-### Turning individual safety concerns into collective awareness.
 
-<p align="center">
-  **A Privacy-First Campus Safety Intelligence Platform**
-</p>
+# SILENT WITNESS
+
+### Your report counts, even without your name.
+
+**Turning individual safety concerns into collective campus awareness.**
 
 <p align="center">
   <a href="https://silent-witness-project.vercel.app/">Live Application</a> ·
-  <a href="https://github.com/AnjuSinha07/silent-witness">Source Code</a>
+  <a href="https://github.com/AnjuSinha07/silent-witness">Source Code</a> ·
+  <a href="https://drive.google.com/file/d/1rgin3c1zjUmez_R2_xIhSlgI1JMguE-G/view?usp=sharing">Watch Demo Video</a>
 </p>
 
 ---
 
-## Overview
+## About the Project
 
-Safety concerns often exist long before they become visible as larger community problems. Yet individual experiences can remain isolated, making recurring patterns difficult to recognise.
+Silent Witness is a privacy-conscious campus safety reporting and incident mapping platform designed for **NSUT Dwarka**.
 
-**Silent Witness** addresses this gap.
+Students may hesitate to report safety concerns because they are uncomfortable sharing their identity or unsure whether individual complaints will receive attention. At the same time, information shared through informal channels can remain scattered, making recurring safety concerns difficult to identify.
 
-Developed with NSUT Dwarka as its initial focus, Silent Witness is a privacy-first campus safety intelligence platform that transforms anonymous individual reports into meaningful, aggregated community insights.
+Silent Witness aims to address this gap by providing a structured reporting system that groups similar concerns and makes recurring patterns visible through an interactive campus map.
 
-Instead of functioning as a conventional complaint portal, the platform focuses on identifying patterns in reported safety concerns and making those patterns visible through interactive campus visualisations.
-
-Its central principle is simple:
-
-**People should be able to contribute to collective safety awareness without having to disclose their identity.**
-
----
+Instead of displaying individual reports publicly, the platform uses a threshold-based publication approach to present aggregated concerns.
 
 ## The Problem
 
-Traditional reporting mechanisms can create barriers to participation:
+Campus safety concerns are not always communicated through organised channels.
 
-- Individuals may hesitate to report concerns when personal identification is required.
-- Isolated reports rarely communicate the broader pattern of a recurring issue.
-- Safety information can remain scattered across different people and locations.
-- Communities often lack an accessible way to understand where concerns are emerging.
-
-The result is a gap between individual experiences and collective awareness.
+- **Underreporting:** Students may hesitate to report incidents due to concerns about identity exposure.
+- **Scattered Information:** Safety concerns shared through informal channels can remain fragmented.
+- **Limited Pattern Recognition:** Individual reports do not easily reveal recurring concerns across campus areas.
+- **Limited Visibility:** Without organised information, areas requiring attention can be difficult to identify.
 
 ## Our Approach
 
-Silent Witness introduces an anonymous, threshold-based reporting system.
+Silent Witness transforms individual safety reports into aggregated campus-level information.
 
-Users submit concerns associated with broad campus areas and time periods. The system groups matching reports and publishes a collective concern only after the reporting threshold is reached.
+Students can submit concerns using predefined campus areas, incident categories and broad time buckets. Similar reports are grouped together, and a concern becomes eligible for public display only after reaching a minimum reporting threshold.
 
-The resulting insights are presented through an interactive campus heatmap and an administrative analytics dashboard.
-
-This approach prioritises **collective visibility over individual exposure**.
-
----
+This helps communicate recurring patterns without publicly displaying individual submissions.
 
 ## Key Features
 
-### 01. Anonymous Safety Reporting
+### 1. Structured Safety Reporting
 
-A straightforward reporting interface allows users to submit campus safety concerns without creating an account or providing their identity.
+- Submit concerns without requiring a reporter login.
+- Select from predefined campus areas.
+- Choose an incident category.
+- Select a broad time bucket.
+- Add an optional short description.
 
-Reports include:
-- Campus area
-- Concern category
-- Time bucket
-- Optional descriptive note
+### 2. Threshold-Based Publication
 
-### 02. Threshold-Based Community Insights
+A concern becomes eligible for publication only when it receives **at least five matching reports**.
 
-Individual submissions are not directly displayed as public concerns.
+Reports must match across all four conditions:
 
-Matching reports are aggregated, and a community concern becomes eligible for publication only after reaching the minimum threshold of **five reports**.
+- Same campus area
+- Same incident category
+- Same time bucket
+- Same calendar month
 
-This helps prevent isolated submissions from being presented as established community patterns.
+This prevents individual or low-frequency submissions from appearing directly on the public map.
 
-### 03. Interactive Campus Heatmap
+### 3. Interactive Campus Map
 
-An interactive campus map visualises published concerns geographically.
+- View published campus safety concerns.
+- Explore reported patterns across campus areas.
+- Understand where recurring concerns have been identified.
 
-Users can explore aggregated safety patterns through:
-- Campus-area visualisation
-- Concern category filters
-- Time-period filters
-- Area selection and search
-- Interactive concern markers
+### 4. Community Upvotes
 
-### 04. Community Upvoting
+Users can upvote existing published concerns to express support.
 
-Users can upvote published concerns to indicate community interest.
+Upvotes are tracked separately and **do not increase the incident report count** or help a concern reach the publication threshold.
 
-The system prevents duplicate votes from the same anonymous voter and maintains upvote counts separately from report counts.
+### 5. Admin Dashboard
 
-Importantly, **upvotes never contribute towards the publication threshold**.
+- Admin authentication.
+- Review aggregated concern information.
+- View campus-level trends and statistics.
+- Monitor published concern patterns.
 
-### 05. Administrative Intelligence Dashboard
+### 6. Data Visualisation
 
-A dedicated administrative interface provides an aggregated overview of campus safety activity.
+The platform uses visual representations to make aggregated safety information easier to understand.
 
-It includes:
-- Total anonymous submissions
-- Published community concerns
-- Concern category breakdown
-- Time-period distribution
-- Aggregated reporting statistics
+## Privacy-Conscious Design
 
-Administrative access is protected through Supabase Authentication.
+Privacy is considered throughout the reporting and publication process.
 
-### 06. Responsive User Experience
+**What the platform aims to protect:**
 
-The interface is designed to remain accessible across desktop and mobile screen sizes, allowing users to interact with the platform across devices.
+- Individual reports are not displayed as public posts.
+- Sparse report groups are not published.
+- Public information is presented in aggregated form.
+- Predefined campus areas are used instead of requiring exact GPS coordinates.
+- Broad time buckets are used instead of requiring precise incident timestamps.
 
----
+**Important limitations:**
 
-## Privacy by Design
+Silent Witness does not guarantee complete anonymity. Not requiring a reporter login does not mean that all technical metadata is necessarily unavailable to the backend. The platform may process technical information for operational purposes, and the publication threshold is a privacy-conscious design measure rather than a guarantee of anonymity.
 
-Privacy is not an additional feature of Silent Witness. It is a foundational design decision.
+The threshold may also mean that emerging or low-frequency concerns remain unpublished. Silent Witness is intended to support campus awareness and does not replace emergency services or official reporting channels.
 
-| Design principle | Implementation |
+## Incident Categories
+
+The current reporting categories include:
+
+| Category | Description |
 |---|---|
-| Identity protection | No user registration required for reporting |
-| Location privacy | Broad campus areas instead of exact GPS coordinates |
-| Time privacy | Reports use predefined time buckets |
-| Aggregation | Minimum five matching reports for publication |
-| Public visibility | Individual reports are not publicly exposed |
-| Vote integrity | Upvotes are separate from report aggregation |
-| Administrative access | Protected administrator authentication |
+| Poor Lighting | Areas with inadequate lighting |
+| Harassment | Reported harassment-related concerns |
+| Theft / Snatching | Theft or snatching-related concerns |
+| Unsafe Public Space | Public spaces perceived as unsafe |
+| Other | Concerns not covered by the predefined categories |
 
-### Reporting Categories
+## How It Works
 
-The platform currently supports five concern categories:
+1. **Submit a Report:** A student selects a campus area, category and time bucket, and may add an optional description.
+2. **Server-Side Validation:** The submitted information is validated before being processed.
+3. **Report Aggregation:** Matching reports are grouped by area, category, time bucket and calendar month.
+4. **Threshold Check:** The system checks whether the matching group has reached five reports.
+5. **Publication:** Eligible aggregated concerns can appear on the interactive campus map.
+6. **Community Support:** Users can upvote published concerns independently of the report count.
+7. **Admin Review:** Administrators can access aggregated information through the dashboard.
 
-- `poor_lighting`
-- `harassment`
-- `theft_snatching`
-- `unsafe_public_space`
-- `other`
+## Technology Stack
 
-### Reporting Workflow
-
-1. A user submits an anonymous safety concern.
-2. The backend validates the submitted information.
-3. The report is stored in the database.
-4. Matching reports are grouped using the relevant area, category, time bucket and reporting period.
-5. The system checks whether the reporting threshold has been reached.
-6. Once the threshold is met, an aggregated community concern can be published.
-7. Published concerns become available for visualisation and community upvoting.
-
----
-
-## Technical Architecture
-
-Silent Witness uses a modern full-stack architecture with Next.js and Supabase.
-
-### Technology Stack
-
-| Component | Technology |
+| Layer | Technologies |
 |---|---|
-| Frontend framework | Next.js |
-| UI library | React |
-| Programming language | TypeScript |
+| Frontend | Next.js, React, TypeScript |
 | Styling | Tailwind CSS |
-| Backend APIs | Next.js Route Handlers |
+| Backend | Next.js Route Handlers |
+| Validation | Zod |
 | Database | Supabase PostgreSQL |
 | Authentication | Supabase Auth |
-| Input validation | Zod |
-| Interactive maps | Leaflet, React Leaflet |
-| Map data | OpenStreetMap |
-| Heatmap visualisation | Leaflet.heat |
-| Data visualisation | Recharts |
-| Icons | Lucide React |
+| Mapping | Leaflet, React-Leaflet, OpenStreetMap |
+| Data Visualisation | Recharts |
 | Deployment | Vercel |
 
-### Architecture Overview
+## System Architecture
+
+The application follows a structured flow from report submission to aggregated campus awareness.
 
 ```text
-             USER
-               |
-       Anonymous Reporting
-               |
-               v
-        NEXT.JS FRONTEND
-               |
-               v
-        API ROUTE HANDLERS
-               |
-        Input Validation
-             (Zod)
-               |
-               v
-        SUPABASE DATABASE
-               |
-       Report Aggregation
-               |
-        Threshold Check
-               |
-       Minimum 5 Reports
-               |
-               v
-      COMMUNITY CONCERNS
-               |
-        +------+------+
-        |             |
-        v             v
-   CAMPUS MAP     ADMIN DASHBOARD
-   & HEATMAP       & ANALYTICS
+             STUDENT INTERFACE
+                    |
+        Next.js + React + TypeScript
+                    |
+                    v
+          SERVER-SIDE API LAYER
+          Next.js Route Handlers
+                    |
+             Zod Validation
+                    |
+                    v
+           SUPABASE POSTGRESQL
+                    |
+                    v
+          REPORT AGGREGATION
+                    |
+       Match area, category, time
+          bucket and month
+                    |
+                    v
+           THRESHOLD CHECK
+              5+ Reports
+                    |
+             +------+------+
+             |             |
+             v             v
+       CAMPUS MAP      ADMIN DASHBOARD
+         Leaflet          Recharts
 ```
 
----
+Admin access is handled through Supabase Auth.
 
-## Database Design
+## Project Structure
 
-The application uses Supabase PostgreSQL to manage reporting, aggregated concerns and administrative functionality.
+The application is organised around the frontend interface, server-side API handling, database integration and visualisation components.
 
-The database includes the following primary tables:
+```text
+silent-witness/
+│
+├── app/
+│   ├── page.tsx
+│   ├── components/
+│   └── api/
+│
+├── public/
+│
+├── screenshots/
+│   ├── homepage.png
+│   ├── CampusMap.png
+│   └── AdminDashboard.png
+│
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-| Table | Purpose |
-|---|---|
-| `campus_areas` | Stores predefined campus area information |
-| `reports` | Stores submitted anonymous reports |
-| `community_concerns` | Stores threshold-qualified aggregated concerns |
-| `upvotes` | Tracks anonymous votes on published concerns |
-| `admin_users` | Supports administrator-related records |
-
----
+*This is a high-level overview. Refer to the repository for the complete implementation and current directory structure.*
 
 ## Getting Started
 
-Follow these instructions to run the project locally.
+Follow these steps to run the project locally.
 
 ### Prerequisites
 
@@ -235,18 +217,23 @@ Follow these instructions to run the project locally.
 
 ```bash
 git clone https://github.com/AnjuSinha07/silent-witness.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd silent-witness
 ```
 
-### 2. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
+### 4. Configure Environment Variables
 
-Create a `.env.local` file in the root directory.
+Create a `.env.local` file in the root directory and add the required Supabase credentials:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
@@ -254,63 +241,75 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 SUPABASE_SECRET_KEY=your_supabase_secret_key
 ```
 
-Use your own Supabase project credentials.
+Replace the placeholder values with the credentials from your Supabase project.
 
-**Security note:** Never commit `.env.local` or expose the Supabase secret key in client-side code.
+**Security note:** Keep secret credentials private. Never commit `.env.local` or expose a Supabase secret key in client-side code or a public repository.
 
-### 4. Start the Development Server
+### 5. Run the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open the application at:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-`http://localhost:3000`
+## Screenshots
 
----
+### Homepage
 
-## Project Scope and Future Direction
+![Silent Witness Homepage](screenshots/homepage.png)
 
-The current implementation is focused on NSUT Dwarka campus, providing a working foundation for privacy-first campus safety intelligence.
+### Interactive Campus Map
 
-Potential future developments include:
+![Silent Witness Campus Map](screenshots/CampusMap.png)
 
-- Expansion to additional educational institutions.
-- Adaptation for workplaces and public spaces.
-- More advanced trend analysis and reporting insights.
-- Improved visualisation of recurring community concerns.
-- Additional administrative monitoring capabilities.
+### Admin Dashboard
 
-These are proposed extensions, not claims about the current implementation.
+![Silent Witness Admin Dashboard](screenshots/AdminDashboard.png)
 
----
+## Current Scope and Future Direction
 
-## Team and Development
+The current MVP focuses on campus safety awareness at NSUT Dwarka.
 
-Silent Witness was developed collaboratively by a team of three student developers as part of a hackathon project.
+Potential future improvements include:
 
-The development process involved frontend engineering, backend development, database integration, API design, privacy-focused aggregation logic, interactive data visualisation and deployment.
+- Stronger spam and abuse prevention.
+- More detailed campus safety trend analysis.
+- Improved administrative review workflows.
+- Enhanced reporting and moderation capabilities.
+- Potential expansion to other campuses and communities.
 
-Individual responsibilities and the use of AI-assisted development tools are documented in the project submission.
+These are future directions and are not presented as completed features.
 
----
+## Team Chronora
+
+Built for the **Trust Issues** theme.
+
+**Team Members**
+- Sakshi
+- Anju Sinha
+- Navya Gupta
 
 ## Acknowledgements
 
-We acknowledge the open-source technologies and services that made this project possible, including Next.js, React, Supabase, Leaflet, OpenStreetMap, Recharts, Tailwind CSS and Vercel.
+- [Next.js](https://nextjs.org/) for the application framework.
+- [React](https://react.dev/) for building the user interface.
+- [Supabase](https://supabase.com/) for database and authentication services.
+- [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/) for mapping.
+- [Recharts](https://recharts.org/) for data visualisation.
+- [Vercel](https://vercel.com/) for deployment.
+
+AI-assisted tools, including ChatGPT, were used for technical guidance, debugging assistance, framework understanding and documentation support. The team reviewed, adapted and integrated the project implementation.
 
 ---
 
 <p align="center">
-
-### SILENT WITNESS
-
-**Trust Issues**
-
-*Turning individual safety concerns into collective awareness.*
-
+  <b>SILENT WITNESS</b><br>
+  Because being heard shouldn't require revealing who you are.
+  <br><br>
+  <b>Team Chronora</b>
 </p>
+
 
 
 ## Screenshots
